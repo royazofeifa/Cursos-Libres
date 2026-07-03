@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de Estudio | Computación Introductorio UISIL</title>
+    <meta
+      name="description"
+      content="Plan de estudio semanal para el curso Computación Introductorio UISIL."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-orb page-orb--one"></div>
+    <div class="page-orb page-orb--two"></div>
+    <div class="page-orb page-orb--three"></div>
+
+    <header class="hero" id="inicio">
+      <nav class="topbar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <span class="brand__mark">U</span>
+          <span>
+            <strong>UISIL</strong>
+            <small>Computación Introductorio</small>
+          </span>
+        </a>
+
+        <div class="topbar__actions">
+          <a href="#programa" class="topbar__link">Programa</a>
+          <a href="#evaluacion" class="topbar__link">Evaluación</a>
+          <a href="#proyecto" class="topbar__link">Proyecto</a>
+          <a href="#contacto" class="topbar__link">Contacto</a>
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Cambiar tema"
+          >
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero__content wrapper">
+        <div class="hero__text">
+          <p class="eyebrow">
+            Departamento de Extensión Universitaria · Cursos Libres
+          </p>
+          <h1>
+            Plan de estudio moderno para Computación Introductorio desde cero
+          </h1>
+          <p class="hero__lead">
+            Consulta el programa completo o filtra por fecha para ver
+            exactamente qué se trabajará en cada clase, pensado para estudiantes
+            principiantes.
+          </p>
+
+          <div class="hero__badges" aria-label="Datos generales del curso">
+            <span>🕕 Martes · 6:00 p. m. a 8:45 p. m.</span>
+            <span>📅 Inicio: 7 de julio</span>
+            <span>⏱️ 2 h 45 min por sesión</span>
+            <span>💻 Teórico-práctico</span>
+          </div>
+
+          <div class="hero__buttons">
+            <a class="button button--primary" href="#programa">Ver programa</a>
+            <a class="button button--ghost" href="#evaluacion"
+              >Ver evaluación</a
+            >
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen de evaluación">
+          <div class="hero-card__top">
+            <span class="status-dot"></span>
+            <span>Resumen del curso</span>
+          </div>
+          <div class="hero-card__stat">
+            <strong>17</strong>
+            <span>martes planificados</span>
+          </div>
+          <div class="mini-grid">
+            <article>
+              <strong>40%</strong>
+              <span>Pruebas</span>
+            </article>
+            <article>
+              <strong>30%</strong>
+              <span>Proyecto</span>
+            </article>
+            <article>
+              <strong>30%</strong>
+              <span>Prácticas</span>
+            </article>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section
+        class="wrapper section overview"
+        aria-labelledby="distribucion-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Distribución general</p>
+          <h2 id="distribucion-title">Estructura de cada encuentro</h2>
+          <p>
+            La clase mantiene un ritmo claro: repaso inicial, demostración,
+            práctica guiada y cierre académico.
+          </p>
+        </div>
+
+        <div class="schedule-layout">
+          <article class="glass-card">
+            <div class="card-title-row">
+              <span class="card-icon">📘</span>
+              <h3>Clases normales</h3>
+            </div>
+            <div class="time-table" id="normalSchedule"></div>
+          </article>
+
+          <article class="glass-card glass-card--exam">
+            <div class="card-title-row">
+              <span class="card-icon">📝</span>
+              <h3>Días de examen</h3>
+            </div>
+            <div class="time-table" id="examSchedule"></div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="wrapper section"
+        id="programa"
+        aria-labelledby="programa-title"
+      >
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">Plan de estudio semanal</p>
+            <h2 id="programa-title">
+              Consulta por fecha o mira todo el programa
+            </h2>
+            <p>
+              Selecciona un martes específico para revisar la clase de ese día,
+              o deja la vista completa para ver toda la ruta del curso.
+            </p>
+          </div>
+          <div class="progress-card">
+            <span>Avance del programa</span>
+            <strong><span id="visibleCount">17</span>/17</strong>
+            <div class="progress-line"><span id="progressFill"></span></div>
+          </div>
+        </div>
+
+        <div class="control-panel" aria-label="Controles de búsqueda y filtro">
+          <label class="field">
+            <span>Ver por fecha</span>
+            <select id="dateFilter">
+              <option value="all">Todo el programa</option>
+            </select>
+          </label>
+
+          <label class="field field--search">
+            <span>Buscar tema</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Ejemplo: Excel, Word, Internet..."
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="segmented" role="group" aria-label="Filtros rápidos">
+            <button class="segment active" data-filter="all" type="button">
+              Todo
+            </button>
+            <button class="segment" data-filter="class" type="button">
+              Clases
+            </button>
+            <button class="segment" data-filter="exam" type="button">
+              Exámenes
+            </button>
+          </div>
+
+          <button class="button button--dark" id="resetFilters" type="button">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <article
+          class="featured-session"
+          id="featuredSession"
+          aria-live="polite"
+        ></article>
+
+        <div
+          class="timeline"
+          id="timeline"
+          aria-label="Listado de clases del curso"
+        ></div>
+      </section>
+
+      <section
+        class="wrapper section evaluation"
+        id="evaluacion"
+        aria-labelledby="evaluacion-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Evaluación propuesta</p>
+          <h2 id="evaluacion-title">Distribución porcentual</h2>
+          <p>
+            La evaluación combina pruebas, prácticas continuas y un proyecto
+            final integrador, manteniendo un enfoque introductorio y práctico.
+          </p>
+        </div>
+
+        <div class="evaluation-grid" id="evaluationGrid"></div>
+      </section>
+
+      <section
+        class="wrapper section project"
+        id="proyecto"
+        aria-labelledby="proyecto-title"
+      >
+        <div class="project-card">
+          <div class="project-card__content">
+            <p class="eyebrow">Proyecto final</p>
+            <h2 id="proyecto-title">Entrega integradora del curso</h2>
+            <p>
+              El estudiante demostrará lo aprendido desde las bases integrando
+              Word, Excel, PowerPoint e Internet en un solo producto práctico.
+            </p>
+          </div>
+          <div class="project-list" id="projectList"></div>
+        </div>
+      </section>
+
+      <section
+        class="wrapper section contact-section"
+        id="contacto"
+        aria-labelledby="contacto-title"
+      >
+        <div class="contact-card">
+          <div class="contact-card__content">
+            <p class="eyebrow">Contacto</p>
+            <h2 id="contacto-title">¿Tiene dudas sobre el curso?</h2>
+            <p>
+              Para consultas sobre horario, prácticas, evaluaciones o proyecto
+              final, puede contactar directamente al profesor por WhatsApp.
+            </p>
+          </div>
+          <a
+            class="button button--whatsapp contact-card__button"
+            href="https://wa.me/50683335665"
+            target="_blank"
+            rel="noopener"
+            aria-label="Contactar al profesor por WhatsApp"
+          >
+            💬 Contactar al profesor por WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrapper footer__inner">
+        <p>
+          Computación Introductorio · UISIL · Plan académico semanal ·
+          Inter-Tech Costa Rica
+        </p>
+        <button class="footer__print" type="button" onclick="window.print()">
+          Imprimir programa
+        </button>
+      </div>
+    </footer>
+
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/50683335665"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contactar al profesor por WhatsApp"
+      >💬</a
+    >
+
+    <script src="app.js"></script>
+  </body>
+</html>
